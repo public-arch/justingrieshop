@@ -155,6 +155,25 @@
   }
   .hero-sub strong { color: var(--text); font-weight: 600; }
 
+  /* PLOT TWIST */
+  .twist-head { margin-top: 40px; }
+  .twist-head h2 { line-height: 1.1; }
+  .twist-head h2 em { font-style: italic; color: var(--gold); }
+  .twist {
+    border: 1px solid var(--border-accent);
+    background: linear-gradient(180deg, rgba(22,33,62,0.35), rgba(13,17,23,0.2));
+    box-shadow: var(--shadow-lg);
+  }
+  .twist-frame { display: block; width: 100%; height: clamp(650px, 84vh, 760px); border: 0; background: transparent; }
+  .twist-foot {
+    display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: center;
+    padding: 24px 32px 26px; border-top: 1px solid var(--border);
+  }
+  .twist-foot p { margin: 0; }
+  .twist-story { font-size: 18px; max-width: 640px; }
+  .twist-source { grid-column: 1 / -1; font-size: 14px; color: var(--text-muted); }
+  .hero-stats { padding-top: 56px; }
+
   /* STAT BLOCK */
   .stat-block {
     display: grid; grid-template-columns: repeat(4, 1fr);
@@ -797,6 +816,17 @@
     .hero-thesis { font-size: 40px; }
     .hero-sub { font-size: 17px; }
     .stat-value { font-size: 30px; }
+    .twist-head { margin-top: 8px; gap: 12px; padding-bottom: 16px; margin-bottom: 20px; }
+    .twist-frame { height: min(600px, 78vh); min-height: 480px; }
+    .twist-foot { grid-template-columns: 1fr; padding: 22px 20px 24px; }
+    .twist-foot .cta { justify-self: start; }
+    .topbar-inner { flex-wrap: wrap; gap: 6px 12px; padding: 12px 16px 8px; }
+    .brand { white-space: nowrap; }
+    .nav-tabs { order: 3; width: 100%; justify-content: space-between; }
+    .nav-tab { padding: 8px 5px; font-size: 13px; }
+    .nav-tab:first-child { margin-left: -5px; }
+    .nav-tab.active::after { left: 5px; right: 5px; }
+    .stat { min-width: 0; padding-left: 10px; padding-right: 10px; }
   }
 </style>
 </head>
@@ -841,7 +871,24 @@
     <p class="hero-sub">
       I build systems that <strong>amplify the best of humanity</strong> with AI — at enterprise scale, from first principles, and against the kind of adversarial scrutiny that separates the work that lasts from the work that doesn't.
     </p>
+  </div>
 
+  <!-- PLOT TWIST -->
+  <div class="section-head twist-head">
+    <h2>A bar chart hides the story. <em>Turn it.</em></h2>
+    <span class="meta">— Plot Twist · Designed 2006</span>
+  </div>
+
+  <div class="twist">
+    <iframe class="twist-frame" src="plot-twist/?lite" title="Plot Twist: a chart you can turn. Smartphones sold by BlackBerry and iPhone, 2007 to 2013." loading="lazy"></iframe>
+    <div class="twist-foot">
+      <p class="twist-story">I designed this chart in 2006 and called it the Hypercube: one solid object that reads as bars, a trend or a scorecard as you turn it. This is the 2026 version.</p>
+      <a class="cta" href="plot-twist/">Open the full chart →</a>
+      <p class="twist-source">Data: Gartner, smartphone sales to end users. BlackBerry 2010 is the figure published in February 2011; Gartner later revised it to 49.7M. Android is not shown.</p>
+    </div>
+  </div>
+
+  <div class="hero hero-stats">
     <div class="stat-block">
       <div class="stat">
         <div class="stat-value">Published</div>
@@ -967,6 +1014,12 @@
   </div>
 
   <div class="feed">
+    <div class="feed-item">
+      <span class="feed-date">Dec 2026</span>
+      <span class="feed-kind">Chart</span>
+      <span class="feed-title"><a href="plot-twist/"><em style="color:var(--gold);font-style:italic;">Plot Twist</em></a> — a chart I designed in 2006, rebuilt as one solid object you can turn.</span>
+      <span class="feed-link"><a href="plot-twist/">Open →</a></span>
+    </div>
     <div class="feed-item">
       <span class="feed-date">May 2026</span>
       <span class="feed-kind">Book</span>
