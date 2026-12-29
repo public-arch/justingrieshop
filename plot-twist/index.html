@@ -90,7 +90,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;margin-to
 #home{color:var(--mut);font-size:15px;text-decoration:none;min-height:44px;display:flex;align-items:center}#home:hover{color:var(--gold)}
 .lite{color-scheme:normal}html.lite,.lite body{background:none;overscroll-behavior:auto}
 .lite #stage{touch-action:pan-y pinch-zoom}.lite #askbar,.lite #home,.lite dialog{display:none}.lite #dock{justify-content:center;pointer-events:none}.lite #cube{pointer-events:auto}
-.lite #say span{cursor:inherit;pointer-events:none}.lite #head{padding-top:26px}
+.lite #say span{cursor:inherit;pointer-events:none}.lite #head{padding-top:26px}.lite #sub{white-space:pre-line}
 </style>
 </head>
 <body>
@@ -143,8 +143,8 @@ P0[0].seg=[['Corporate',[128,126,124,123,121,120],[200,206,212,218,224,230]],['S
 P0[0].parts=P0[0].seg.map(x=>({name:x.name,v:x.v}));
 P0[1].parts=[['Next ten',[24,23,23,22,23,23]],['Everyone else',[21,20,20,20,20,20]],['Acme',[15,14,15,8,4,1]]].map(([name,v])=>({name,v}));P0[2].parts=[['Repeat orders',[16,18,19,21,23,25]],['Promotion orders',[4,4,12,7,16,12]]].map(([name,v])=>({name,v}));
 return{q,p:P0,hist:[[2,2,1],[3,1,1],[3,1,2],[5,-1,1],[5,-2,3]]}}
-/* home page story. Gartner, sales to end users, millions. 2010 is as published in February 2011; Gartner later revised BlackBerry to 49.7 */
-function phones(){const src='Gartner',row=v=>({v,pr:0,np:true,note:'',src}),P=[['BlackBerry',1,[11.7677,23.149,34.3466,47.4516,51.5419,34.2103,18.6059]],['iPhone',0,[3.3026,11.4175,24.8898,46.5983,89.2632,130.1332,150.7859]]];
+/* home page story. Gartner, sales to end users, millions. 2010 is as published in February 2011; Gartner later revised BlackBerry to 49.7. Windows 2011 is the sum of four quarters */
+function phones(){const src='Gartner',row=v=>({v,pr:0,np:true,note:'',src}),P=[['BlackBerry',1,[11.7677,23.149,34.3466,47.4516,51.5419,34.2103,18.6059]],['iPhone',0,[3.3026,11.4175,24.8898,46.5983,89.2632,130.1332,150.7859]],['Windows',2,[14.698,16.4981,15.031,12.3782,9.8434,16.9407,30.8429]]];
 return{q:['2007','2008','2009','2010','2011','2012','2013'],pre:'',rate:true,label:'Smartphones sold worldwide',p:P.map(([name,ci,v])=>({name,ci,push:0,rows:v.map(row)}))}}
 const fitLine=a=>{const m=a.length,mx=(m-1)/2,my=a.reduce((x,y)=>x+y,0)/m;let s=0,d=0;a.forEach((y,x)=>{s+=(x-mx)*(y-my);d+=(x-mx)**2});return x=>my+(d?s/d:0)*(x-mx)};
 const last=()=>K==null?n-1:K,past=()=>K!=null;
@@ -179,7 +179,7 @@ for(let i=0;i<P;i++){const rs=D.p[i].rows,d=rs[n-1].v-rs[0].v,pr=rs.slice(1).red
 // Simpson's reversal: the overall rate moves one way while every segment moves the other
 D.p.forEach((p,i)=>{if(!p.seg||p.seg.length<2||n<3)return;const L=lensOf(i),t=L.p.map(x=>trendArr(x.rows.map(r=>r.v))),d=t[0].d;if(!d||!t.slice(1).every(x=>x.d===-d))return;const sn=p.seg.map(s=>s.name),big=L.share.map((z,x)=>({x,d:Math.abs(z[1]-z[0])})).sort((a,b)=>b.d-a.d)[0].x,sh=L.share[big],um=v=>'$'+f1(v)+'K';
 out.push({k:'mix'+i,lens:L,T:n-1,i:0,s:4.8,a:nm(i)+(d<0?' earns less per customer.':' earns more per customer.'),w:um(L.p[0].rows[n-1].v)+' in '+D.q[n-1]+', '+(d<0?'down':'up')+' from '+um(L.p[0].rows[0].v)+'.',b:'Yet it earns '+(d<0?'more':'less')+' from '+(sn.length===2?'both '+sn[0]+' and '+sn[1]:'every segment')+'.',c:'The mix changed. '+sn[big]+' went from '+Math.round(sh[0]*100)+'% of customers to '+Math.round(sh[1]*100)+'%.'})});
-if(LITE){twists=[{k:'tie01',T:3,i:0,s:9,a:'BlackBerry and iPhone look the same.',b:'iPhone took off. BlackBerry collapsed.',c:'The tie was only the moment they crossed.',m:cross(0,1,3)}];tw=0;return}
+if(LITE){twists=[{k:'tie01',T:3,i:0,s:9,a:'BlackBerry and iPhone look the same.',b:'iPhone took off. BlackBerry collapsed.',c:'The tie was only the moment they crossed.\nThen even Windows passed BlackBerry.',m:cross(0,1,3)}];tw=0;return}
 const best={};out.filter(t=>t.rec!==false).sort((a,b)=>b.s-a.s).forEach(t=>best[t.k]??=t);twists=Object.values(best).slice(0,5);
 if(!twists.some(t=>!t.lens)){const l=order(n-1)[0],led=P>1&&D.p.every((_,i)=>i===l||D.p[i].act.every((v,j)=>v<V(l,j)));twists=[...twists,{k:'none',none:true,T:n-1,i:l,s:0,a:P>1?nm(l)+' leads.':nm(l)+' is at '+money(V(l,n-1))+'.',b:led?nm(l)+' has led all along.':'No twist here.',c:'Checked for ties, lead changes, spikes and price moves. These bars tell it straight.'}]}tw=twists.findIndex(t=>!t.lens)}
 const cur=()=>{const t=twists[tw];return t&&inLens(t)?t:{}};
@@ -251,7 +251,7 @@ const near=Math.max(z,Math.min((rect.b-rect.t)*.34/hh,w*.46/bd,z*6)),zz=z*(near/
 const al=Math.max(Math.abs(c*cf),Math.abs(s*cf),Math.abs(sf));return{R,Up,E,C,k:Math.max(.0011*clamp((1-al)/.22),.0009*turnAmt),z,ox,oy,s,c,sf,cf,front:c*cf,side:s*cf,top:sf}}
 const proj=(x,y,z,v=cam)=>{const p=[x-v.C[0],y-v.C[1],z-v.C[2]],o=1/(1-dot(p,v.E)*v.k);return[v.ox+dot(p,v.R)*v.z*o,v.oy-dot(p,v.Up)*v.z*o]};
 function size(){w=innerWidth;h=innerHeight;dpr=Math.min(3,devicePixelRatio||1);for(const c of[$('gl'),$('ov')]){c.width=w*dpr;c.height=h*dpr}rect={t:topY.x,b:h-($('dock').offsetHeight+44)};fitHead(true);
-const P=D.p.length;ov.setTransform(1,0,0,1,0,0);ov.font='600 15px "Source Serif Pro",Georgia,serif';nameW=Math.max(...D.p.map(p=>ov.measureText(p.name.slice(0,10)).width));gx=LITE?62:Math.min(100,300/P);gz=LITE?42:Math.min(36,300/N);bw=gx*.90;bd=gz*.84;wake()}
+const P=D.p.length;ov.setTransform(1,0,0,1,0,0);ov.font='600 15px "Source Serif Pro",Georgia,serif';nameW=Math.max(...D.p.map(p=>ov.measureText(p.name.slice(0,10)).width));gx=LITE?58:Math.min(100,300/P);gz=LITE?42:Math.min(36,300/N);bw=gx*.90;bd=gz*.84;wake()}
 
 /* ---------- draw ---------- */
 function draw(){if(!gl)return;rect.t=topY.x;cam=view(yaw.x,tilt.x,lev.x);const L=lev.x,{side,top,front}=cam,P=D.p.length,items=[],over=[],lines=[];
@@ -509,7 +509,7 @@ sync(true);D.p.forEach((p,i)=>setTimeout(()=>grow[i]&&grow[i].to(1),120+i*110));
 if(!calm.matches){const me=D;const peek=()=>{if(D!==me||turned)return;if(!(spin||drag||tale||making||busy||held||face()!=='front'||level()||sheet.open||box.open||openI>=0)){peeking=true;yaw.to(.2);setTimeout(()=>{peeking=false;if(!yaw.held&&yaw.t===.2)yaw.to(REST)},650)}setTimeout(peek,4200)};setTimeout(peek,5600)}
 whirl()}
 let mic=null;const boot=()=>{paint();start(LITE?phones():sample());paint();addEventListener('resize',size);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);new MutationObserver(paint).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme','class','style']});if(document.fonts)document.fonts.ready.then(()=>{size()});};
-if(LITE){st.setAttribute('aria-label','Smartphones sold worldwide, BlackBerry and iPhone, 2007 to 2013. Press 1 for bars, 2 for trend, 3 for scorecard. Left and right arrows change the year.');$('sub').textContent='';$('say').textContent='';
+if(LITE){st.setAttribute('aria-label','Smartphones sold worldwide, BlackBerry, iPhone and Windows, 2007 to 2013. Press 1 for bars, 2 for trend, 3 for scorecard. Left and right arrows change the year.');$('sub').textContent='';$('say').textContent='';
 if('IntersectionObserver'in window){const io=new IntersectionObserver(x=>{if(x.some(y=>y.isIntersecting)){io.disconnect();boot()}},{threshold:.45});io.observe(st)}else boot()}else boot();
 if(window.claude&&claude.use){claude.use('sample').then(x=>ai=x).catch(()=>{});
 claude.use('tts').then(t=>{if(!t)return;tts=t;const b=$('sound');b.hidden=false;b.onclick=()=>{aloud=!aloud;b.setAttribute('aria-pressed',aloud);b.textContent='Read the story aloud: '+(aloud?'on':'off')}}).catch(()=>{});
